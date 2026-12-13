@@ -188,6 +188,3 @@ npm run build    # writes frontend/dist, which Flask serves
 - Comparing runs across different servers
 - An automated test suite for the evaluator
 
-## License
-
-_Add a license (for example MIT) before sharing publicly._
