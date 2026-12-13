@@ -4,9 +4,6 @@ MCP Evaluator
 
 Built for lablab.ai **Agent Stack 48** (Track 2: Tools & Toolkits for AI Agents).
 
-> 🎥 **Demo video:** _add link here_  
-> 🖼️ **Screenshots:** see [`docs/`](docs/) _(add 2 to 3 images: workspace, report, inspector)_
-
 ---
 
 ## The problem
