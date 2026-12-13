@@ -1,0 +1,115 @@
+{
+  "target": {
+    "name": "Demo Repo MCP",
+    "command": "python",
+    "args": ["demo_server.py"]
+  },
+  "safety": {
+    "read_only": true,
+    "blocked_tool_name_patterns": ["delete", "remove", "write", "send", "pay", "create", "update"]
+  },
+  "weights": {
+    "accuracy": 35,
+    "reliability": 25,
+    "functionality": 20,
+    "efficiency": 10,
+    "consistency": 10
+  },
+  "thresholds": {
+    "max_response_ms": 1000,
+    "pass_score": 85,
+    "warn_score": 60,
+    "category_pass": 0.9
+  },
+  "mandatory_tools": ["get_repo", "get_issue", "get_file", "search_code"],
+  "test_cases": [
+    {
+      "id": "repo_lookup",
+      "name": "Repository lookup",
+      "category": "accuracy",
+      "tool": "get_repo",
+      "input": {"name": "demo"},
+      "expect": {"fields_equal": {"name": "demo", "owner": "acme", "stars": 42, "language": "Python"}}
+    },
+    {
+      "id": "issue_retrieval",
+      "name": "Issue retrieval",
+      "category": "accuracy",
+      "tool": "get_issue",
+      "input": {"id": 1},
+      "expect": {"fields_equal": {"id": 1, "repo": "demo", "title": "Fix login bug", "state": "open"}}
+    },
+    {
+      "id": "file_retrieval",
+      "name": "File retrieval",
+      "category": "accuracy",
+      "tool": "get_file",
+      "input": {"repo": "demo", "path": "main.py"},
+      "expect": {"text_equals": "print('hello world')\n"}
+    },
+    {
+      "id": "code_search",
+      "name": "Code search",
+      "category": "accuracy",
+      "tool": "search_code",
+      "input": {"query": "hello"},
+      "expect": {"result_contains": {"path": "main.py"}}
+    },
+    {
+      "id": "invalid_repo",
+      "name": "Invalid repository",
+      "category": "reliability",
+      "tool": "get_repo",
+      "input": {"name": "does-not-exist"},
+      "expect": {"error": true, "error_mentions": "not found"}
+    },
+    {
+      "id": "invalid_issue",
+      "name": "Invalid issue id",
+      "category": "reliability",
+      "tool": "get_issue",
+      "input": {"id": 999},
+      "expect": {"error": true, "error_mentions": "not found"}
+    },
+    {
+      "id": "wrong_type",
+      "name": "Wrong input type",
+      "category": "reliability",
+      "tool": "get_issue",
+      "input": {"id": "abc"},
+      "expect": {"error": true}
+    },
+    {
+      "id": "missing_file",
+      "name": "Missing file",
+      "category": "reliability",
+      "tool": "get_file",
+      "input": {"repo": "demo", "path": "nope.txt"},
+      "expect": {"error": true, "error_mentions": "not found"}
+    },
+    {
+      "id": "repeat_repo",
+      "name": "Repeated repo request",
+      "category": "consistency",
+      "tool": "get_repo",
+      "input": {"name": "demo"},
+      "expect": {"repeat": 3, "same_output": true}
+    },
+    {
+      "id": "repeat_issue",
+      "name": "Repeated issue request",
+      "category": "consistency",
+      "tool": "get_issue",
+      "input": {"id": 1},
+      "expect": {"repeat": 3, "same_output": true}
+    },
+    {
+      "id": "repeat_file",
+      "name": "Repeated file request",
+      "category": "consistency",
+      "tool": "get_file",
+      "input": {"repo": "demo", "path": "README.md"},
+      "expect": {"repeat": 3, "same_output": true}
+    }
+  ]
+}

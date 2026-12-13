@@ -1,0 +1,16 @@
+.env
+env.txt
+__pycache__/
+*.pyc
+raw_results.json
+results.json
+config.fixed.json
+uploads/
+runs/
+frontend/node_modules/
+report.html
+
+.venv/
+venv/
+.pytest_cache/
+*.log

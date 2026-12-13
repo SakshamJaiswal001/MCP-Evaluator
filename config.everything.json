@@ -1,0 +1,154 @@
+{
+  "target": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-everything"
+    ],
+    "name": "MCP reference server (everything)"
+  },
+  "safety": {
+    "read_only": true,
+    "blocked_tool_name_patterns": [
+      "delete",
+      "remove",
+      "write",
+      "send",
+      "pay",
+      "create",
+      "update",
+      "drop",
+      "exec",
+      "install"
+    ]
+  },
+  "weights": {
+    "accuracy": 35.0,
+    "reliability": 25.0,
+    "functionality": 20.0,
+    "efficiency": 10.0,
+    "consistency": 10.0
+  },
+  "thresholds": {
+    "max_response_ms": 1000,
+    "pass_score": 85,
+    "warn_score": 60,
+    "category_pass": 0.9,
+    "call_timeout_s": 15
+  },
+  "mandatory_tools": [
+    "echo",
+    "get-sum"
+  ],
+  "test_cases": [
+    {
+      "id": "user_echo_1",
+      "name": "Echo returns the message",
+      "category": "accuracy",
+      "tool": "echo",
+      "input": {
+        "message": "hello"
+      },
+      "expect": {
+        "text_equals": "Echo: hello"
+      }
+    },
+    {
+      "id": "user_get-sum_2",
+      "name": "get-sum adds two numbers",
+      "category": "accuracy",
+      "tool": "get-sum",
+      "input": {
+        "a": 2,
+        "b": 3
+      },
+      "expect": {
+        "text_equals": "The sum of 2 and 3 is 5."
+      }
+    },
+    {
+      "id": "auto_missing_echo",
+      "name": "echo: missing required input",
+      "category": "reliability",
+      "tool": "echo",
+      "input": {},
+      "expect": {
+        "error": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_missing_get-annotated-message",
+      "name": "get-annotated-message: missing required input",
+      "category": "reliability",
+      "tool": "get-annotated-message",
+      "input": {},
+      "expect": {
+        "error": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_missing_get-structured-content",
+      "name": "get-structured-content: missing required input",
+      "category": "reliability",
+      "tool": "get-structured-content",
+      "input": {},
+      "expect": {
+        "error": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_missing_get-sum",
+      "name": "get-sum: missing required input",
+      "category": "reliability",
+      "tool": "get-sum",
+      "input": {},
+      "expect": {
+        "error": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_missing_simulate-research-query",
+      "name": "simulate-research-query: missing required input",
+      "category": "reliability",
+      "tool": "simulate-research-query",
+      "input": {},
+      "expect": {
+        "error": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_repeat_user_echo_1",
+      "name": "Echo returns the message (repeated 3x)",
+      "category": "consistency",
+      "tool": "echo",
+      "input": {
+        "message": "hello"
+      },
+      "expect": {
+        "repeat": 3,
+        "same_output": true
+      },
+      "auto": true
+    },
+    {
+      "id": "auto_repeat_user_get-sum_2",
+      "name": "get-sum adds two numbers (repeated 3x)",
+      "category": "consistency",
+      "tool": "get-sum",
+      "input": {
+        "a": 2,
+        "b": 3
+      },
+      "expect": {
+        "repeat": 3,
+        "same_output": true
+      },
+      "auto": true
+    }
+  ]
+}
