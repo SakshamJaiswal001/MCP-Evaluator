@@ -1,4 +1,4 @@
-# MCP Evaluator
+MCP Evaluator
 
 **An agent that tests other MCP servers, writes its own test cases, and scores them against a baseline. Every score traces back to raw evidence.**
 
